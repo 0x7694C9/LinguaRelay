@@ -1,0 +1,5 @@
+libretranslate:
+  # URL of your LibreTranslate instance's /translate endpoint
+  url: "http://localhost:5000/translate"
+  # API key — leave empty if your instance does not require one
+  api_key: ""

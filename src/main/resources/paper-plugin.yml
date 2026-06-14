@@ -1,0 +1,21 @@
+name: Translation
+version: '${version}'
+description: Per-player chat translation via LibreTranslate
+
+main: com.aurora.Translation
+api-version: '26.1.2'
+load: STARTUP
+
+authors: [ _1kz ]
+
+commands:
+  language:
+    description: Set your personal chat language.
+    usage: /language <code|list|current>
+    permission: translation.language
+    permission-message: You do not have permission to use this command.
+
+permissions:
+  translation.language:
+    description: Allows setting your personal language.
+    default: true
