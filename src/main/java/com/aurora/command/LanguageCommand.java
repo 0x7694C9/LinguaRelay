@@ -1,14 +1,13 @@
 package com.aurora.command;
 
 import com.aurora.Translation;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
-import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
+import io.papermc.paper.command.brigadier.BasicCommand;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -17,7 +16,7 @@ import java.util.Map;
  * /language list     - show all supported language codes
  * /language current  - show your current language
  */
-public class LanguageCommand implements CommandExecutor, TabCompleter {
+public class LanguageCommand implements BasicCommand {
 
     /**
      * Subset of LibreTranslate's supported languages.
@@ -50,15 +49,15 @@ public class LanguageCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override
-    public boolean onCommand(@NonNull CommandSender sender, @NonNull Command command, @NonNull String label, String @NonNull [] args) {
-        if (!(sender instanceof Player player)) {
-            sender.sendMessage("This command can only be used by players.");
-            return true;
+    public void execute(CommandSourceStack stack, String @NonNull [] args) {
+        if (!(stack.getSender() instanceof Player player)) {
+            stack.getSender().sendMessage("This command can only be used by players.");
+            return;
         }
 
         if (args.length == 0) {
             player.sendMessage("Usage: /language <code|list|current>");
-            return true;
+            return;
         }
 
         switch (args[0].toLowerCase()) {
@@ -76,18 +75,16 @@ public class LanguageCommand implements CommandExecutor, TabCompleter {
                 String code = args[0].toLowerCase();
                 if (!SUPPORTED_LANGUAGES.containsKey(code)) {
                     player.sendMessage("Unknown language code: " + code + ". Use /language list to see all options.");
-                    return true;
+                    return;
                 }
                 plugin.getPlayerLanguageService().setLanguage(player.getUniqueId(), code);
                 player.sendMessage("Language set to: " + SUPPORTED_LANGUAGES.get(code) + " (" + code + ")");
             }
         }
-
-        return true;
     }
 
     @Override
-    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+    public @NonNull Collection<String> suggest(@NonNull CommandSourceStack stack, String[] args) {
         if (args.length == 1) {
             List<String> completions = new ArrayList<>();
             completions.add("list");

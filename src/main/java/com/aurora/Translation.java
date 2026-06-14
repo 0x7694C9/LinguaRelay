@@ -35,9 +35,7 @@ public class Translation extends JavaPlugin
 
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
 
-        LanguageCommand cmd = new LanguageCommand(this);
-        getCommand("language").setExecutor(cmd);
-        getCommand("language").setTabCompleter(cmd);
+        registerCommand("language", new LanguageCommand(this));
 
         getSLF4JLogger().info("Translation plugin enabled!");
         getSLF4JLogger().info("Created by 0x7694C9");
