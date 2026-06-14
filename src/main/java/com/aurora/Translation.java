@@ -29,9 +29,11 @@ public class Translation extends JavaPlugin
 
         databaseManager = new DatabaseManager(this);
         databaseManager.init();
+        getSLF4JLogger().info("Enabled Database Manager");
 
         libreTranslateService = new LibreTranslateService(this);
         playerLanguageService = new PlayerLanguageService(databaseManager);
+        getSLF4JLogger().info("Enabled services");
 
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
 

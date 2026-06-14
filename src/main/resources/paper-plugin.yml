@@ -4,7 +4,7 @@ description: Per-player chat translation via LibreTranslate
 
 main: com.aurora.Translation
 api-version: '26.1.2'
-load: STARTUP
+load: POSTWORLD
 
 authors: [ _1kz ]
 
