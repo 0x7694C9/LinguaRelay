@@ -3,3 +3,6 @@ libretranslate:
   url: "http://localhost:5000/translate"
   # API key — leave empty if your instance does not require one
   api_key: ""
+
+# Allows for debug logging if used at all.
+debug-mode: false

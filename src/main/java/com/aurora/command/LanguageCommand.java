@@ -1,15 +1,17 @@
 package com.aurora.command;
 
 import com.aurora.Translation;
+import com.aurora.util.TLog;
+import com.aurora.util.TUtil;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * /language <code>   - set your personal translation language
@@ -49,7 +51,9 @@ public class LanguageCommand implements BasicCommand {
     }
 
     @Override
-    public void execute(CommandSourceStack stack, String @NonNull [] args) {
+    public void execute(CommandSourceStack stack, String @NonNull [] args)
+    {
+        TLog.info("Execute called, args {0}: ", Arrays.toString(args));
         if (!(stack.getSender() instanceof Player player)) {
             stack.getSender().sendMessage("This command can only be used by players.");
             return;
@@ -69,16 +73,21 @@ public class LanguageCommand implements BasicCommand {
             case "current" -> {
                 String current = plugin.getPlayerLanguageService().getLanguage(player.getUniqueId());
                 String name = SUPPORTED_LANGUAGES.getOrDefault(current, current);
-                player.sendMessage("Your current language is: " + name + " (" + current + ")");
+                player.sendMessage(TUtil.miniMessage("<green>Your current language is: <name> (<code>",
+                        Placeholder.unparsed("name", name),
+                        Placeholder.unparsed("code", current)));
             }
             default -> {
                 String code = args[0].toLowerCase();
                 if (!SUPPORTED_LANGUAGES.containsKey(code)) {
-                    player.sendMessage("Unknown language code: " + code + ". Use /language list to see all options.");
+                    player.sendMessage(TUtil.miniMessage("<red>Unknown language code: <code>. Use /language list to see all options.",
+                            Placeholder.unparsed("code", code)));
                     return;
                 }
                 plugin.getPlayerLanguageService().setLanguage(player.getUniqueId(), code);
-                player.sendMessage("Language set to: " + SUPPORTED_LANGUAGES.get(code) + " (" + code + ")");
+                player.sendMessage(TUtil.miniMessage("<green>Language set to: <language> (<code>)",
+                        Placeholder.unparsed("code", code),
+                        Placeholder.unparsed("language", SUPPORTED_LANGUAGES.get(code))));
             }
         }
     }

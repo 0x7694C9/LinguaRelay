@@ -4,6 +4,7 @@ package com.aurora.service;
 import com.aurora.Translation;
 import com.aurora.database.DatabaseManager;
 import com.aurora.model.PlayerLanguage;
+import com.aurora.util.TLog;
 
 import java.util.Map;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public class PlayerLanguageService {
     public void setLanguage(UUID uuid, String languageCode) {
         cache.put(uuid, languageCode);
         databaseManager.setPlayerLanguage(uuid, languageCode);
-        Translation.getInstance().getSLF4JLogger().debug("[Translation] Set language for {} -> {}", uuid, languageCode);
+        TLog.debug("[Translation] Set language for {0} -> {1}", uuid, languageCode);
     }
 
     public void evict(UUID uuid) {
