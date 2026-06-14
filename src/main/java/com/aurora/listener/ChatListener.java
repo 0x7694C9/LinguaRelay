@@ -45,7 +45,7 @@ public class ChatListener implements Listener {
             }
 
             final Player finalRecipient = recipient;
-            plugin.getTranslateService()
+            plugin.getLibreTranslateService()
                     .translate(rawText, sourceLang, targetLang)
                     .thenAccept(translated -> {
                         Component translatedMessage = Component.text(translated);
