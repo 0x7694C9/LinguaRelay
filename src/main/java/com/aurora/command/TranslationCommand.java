@@ -23,17 +23,22 @@ public class TranslationCommand implements BasicCommand
     @Override
     public void execute(@NonNull CommandSourceStack stack, String @NonNull [] args)
     {
-        if (args.length == 0 && !stack.getSender().hasPermission("translation.reload"))
+        if (args.length == 0)
         {
-            stack.getSender().sendMessage(
-                    TUtil.miniMessage("<dark_gray>—————————— <#025385><b>Translation <dark_gray>——————————"));
-            stack.getSender().sendMessage(
-                    TUtil.miniMessage("<dark_gray>» <#038298>Version: 1.0"));
-            stack.getSender().sendMessage(
-                    TUtil.miniMessage("<dark_gray>» <#038298>Author: 0x7694C9"));
-            stack.getSender().sendMessage(
-                    TUtil.miniMessage("<dark_gray>» <#038298>Per-player translation via LibreTranslate"));
+            if (!stack.getSender().hasPermission("translation.reload"))
+            {
+                stack.getSender().sendMessage(
+                        TUtil.miniMessage("<dark_gray>—————————— <#025385><b>Translation <dark_gray>——————————"));
+                stack.getSender().sendMessage(
+                        TUtil.miniMessage("<dark_gray>» <#038298>Version: 1.0"));
+                stack.getSender().sendMessage(
+                        TUtil.miniMessage("<dark_gray>» <#038298>Author: 0x7694C9"));
+                stack.getSender().sendMessage(
+                        TUtil.miniMessage("<dark_gray>» <#038298>Per-player translation via LibreTranslate"));
+            }
+            return;
         }
+
         if (args[0].equalsIgnoreCase("reload"))
         {
             try
