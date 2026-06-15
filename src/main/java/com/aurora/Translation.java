@@ -1,6 +1,6 @@
 package com.aurora;
 
-import com.aurora.command.LanguageCommand;
+import com.aurora.command.*;
 import com.aurora.database.DatabaseManager;
 import com.aurora.listener.ChatListener;
 import com.aurora.service.LibreTranslateService;
@@ -41,6 +41,7 @@ public class Translation extends JavaPlugin
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
 
         registerCommand("language", new LanguageCommand(this));
+        registerCommand("translation", new TranslationCommand(this));
         TLog.info("Enabled Commands");
 
         TLog.info("Translation plugin enabled!");

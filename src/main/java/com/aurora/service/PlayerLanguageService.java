@@ -1,7 +1,6 @@
 package com.aurora.service;
 
 
-import com.aurora.Translation;
 import com.aurora.database.DatabaseManager;
 import com.aurora.model.PlayerLanguage;
 import com.aurora.util.TLog;
