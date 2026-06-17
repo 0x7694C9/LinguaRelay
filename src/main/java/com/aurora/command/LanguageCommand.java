@@ -51,7 +51,7 @@ public class LanguageCommand implements BasicCommand {
     @Override
     public void execute(CommandSourceStack stack, String @NonNull [] args)
     {
-        TLog.info("Execute called, args {0}: ", Arrays.toString(args));
+        TLog.debug("Execute called, args {0}: ", Arrays.toString(args));
         if (!(stack.getSender() instanceof Player player)) {
             stack.getSender().sendMessage("This command can only be used by players.");
             return;

@@ -33,6 +33,8 @@ public class TranslationCommand implements BasicCommand
                     TUtil.miniMessage("<dark_gray>» <#038298>Author: 0x7694C9"));
             stack.getSender().sendMessage(
                     TUtil.miniMessage("<dark_gray>» <#038298>Per-player translation via LibreTranslate"));
+            stack.getSender().sendMessage(
+                    TUtil.miniMessage("<dark_gray>—————————— <#025385><b>Translation <dark_gray>——————————"));
             return;
         }
 
