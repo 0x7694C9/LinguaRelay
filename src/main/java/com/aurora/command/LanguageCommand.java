@@ -24,22 +24,8 @@ public class LanguageCommand implements BasicCommand {
      */
     private static final Map<String, String> SUPPORTED_LANGUAGES = Map.ofEntries(
             Map.entry("en", "English"),
-            Map.entry("ar", "Arabic"),
-            Map.entry("zh", "Chinese"),
-            Map.entry("fr", "French"),
-            Map.entry("de", "German"),
             Map.entry("hi", "Hindi"),
-            Map.entry("id", "Indonesian"),
-            Map.entry("it", "Italian"),
-            Map.entry("ja", "Japanese"),
-            Map.entry("ko", "Korean"),
-            Map.entry("pl", "Polish"),
-            Map.entry("pt", "Portuguese"),
-            Map.entry("ru", "Russian"),
-            Map.entry("es", "Spanish"),
-            Map.entry("tr", "Turkish"),
-            Map.entry("uk", "Ukrainian"),
-            Map.entry("vi", "Vietnamese")
+            Map.entry("ru", "Russian")
     );
 
     private final Translation plugin;
