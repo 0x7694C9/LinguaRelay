@@ -28,14 +28,14 @@ public class Translation extends JavaPlugin
     {
         getConfig().options().copyDefaults(true);
         saveDefaultConfig();
-        TLog.setDebugEnabled(getConfig().getBoolean("debug-mode"));
+        TLog.setDebugEnabled(getConfig().getBoolean("debug-mode", false));
 
         databaseManager = new DatabaseManager(this);
         databaseManager.init();
         TLog.info("Enabled Database Manager");
 
         libreTranslateService = new LibreTranslateService(this);
-        playerLanguageService = new PlayerLanguageService(databaseManager);
+        playerLanguageService = new PlayerLanguageService(this, databaseManager);
         TLog.info("Enabled services");
 
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);

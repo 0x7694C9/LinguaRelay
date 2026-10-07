@@ -1,15 +1,16 @@
 name: Translation
 version: '${version}'
 description: Per-player chat translation via LibreTranslate
-
+website: https://aurorabot.rweb.site
 main: com.aurora.Translation
-api-version: '26.1.2'
+api-version: '26.2'
 load: POSTWORLD
-
-authors: [ _1kz ]
-
+author: "0x7694C9"
 
 permissions:
   translation.language:
     description: Allows setting your personal language.
     default: true
+  translation.reload:
+    description: Allows reloading the plugin configuration.
+    default: op

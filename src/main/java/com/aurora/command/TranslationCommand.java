@@ -55,7 +55,20 @@ public class TranslationCommand implements BasicCommand
                 TLog.error("Failed to reload configuration", e);
                 stack.getSender().sendMessage(TUtil.miniMessage("<#ED4245>There was a problem reloading the plugin."));
             }
+            return;
         }
+
+        if (args[0].equalsIgnoreCase("help"))
+        {
+            stack.getSender().sendMessage(TUtil.miniMessage("<#025385><b>Translation commands</b>"));
+            stack.getSender().sendMessage(TUtil.miniMessage("<dark_gray>» <#038298>/language <code> - set your preferred language"));
+            stack.getSender().sendMessage(TUtil.miniMessage("<dark_gray>» <#038298>/language list - show supported languages"));
+            stack.getSender().sendMessage(TUtil.miniMessage("<dark_gray>» <#038298>/language current - show your configured language"));
+            stack.getSender().sendMessage(TUtil.miniMessage("<dark_gray>» <#038298>/translation reload - reload the plugin config"));
+            return;
+        }
+
+        stack.getSender().sendMessage(TUtil.miniMessage("<#ED4245>Unknown translation command. Try /translation help."));
     }
 
     @Override
@@ -65,6 +78,7 @@ public class TranslationCommand implements BasicCommand
         {
             List<String> completions = new ArrayList<>();
             completions.add("reload");
+            completions.add("help");
             return completions;
         }
         return List.of();

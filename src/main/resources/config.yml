@@ -1,5 +1,21 @@
+translation:
+  # The default language used for players who have not chosen a language yet.
+  default-language: "en"
+  # A curated list of common languages to keep the plugin simple, fast, and user-friendly.
+  supported-languages:
+    en: "English"
+    es: "Spanish"
+    fr: "French"
+    de: "German"
+    it: "Italian"
+    pt: "Portuguese"
+    ru: "Russian"
+    ja: "Japanese"
+    ko: "Korean"
+    zh: "Chinese"
+
 libretranslate:
-  # URL of your LibreTranslate instance's /translate endpoint
+  # URL of your self-hosted LibreTranslate instance's /translate endpoint
   url: "http://localhost:5000/translate"
   # API key — leave empty if your instance does not require one
   api_key: ""
