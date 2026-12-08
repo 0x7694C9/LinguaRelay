@@ -1,6 +1,6 @@
-# Translation
+# LinguaRelay
 
-Translation is a Paper server plugin that translates player chat into each
+LinguaRelay is a Paper server plugin that translates player chat into each
 recipient's preferred language using a LibreTranslate server. Players choose
 their language individually, so one chat message can be delivered in different
 languages to different players. The original message is still sent to the
@@ -16,16 +16,23 @@ server console.
 
 ## Install
 
-1. Download or build `Translation.jar`.
+1. Download or build `LinguaRelay.jar`.
 2. Put the jar in the server's `plugins` directory alongside Hexalon.
 3. Start or restart the server.
-4. Configure the generated `plugins/Translation/config.yml` as needed, then
+4. Configure the generated `plugins/LinguaRelay/config.yml` as needed, then
    restart the server to apply configuration changes.
 
-Translation creates a SQLite database at
-`plugins/Translation/translations.db` to save each player's language choice.
+LinguaRelay creates a SQLite database at
+`plugins/LinguaRelay/translations.db` to save each player's language choice.
 
 ## Configure LibreTranslate
+
+LinguaRelay does not include or host a translation service. Each server owner
+must provide a LibreTranslate endpoint, either by running an instance
+themselves or using a third party hosted service. The endpoint can be on the
+same machine, another machine on the server's network, or an external host.
+The Minecraft server must be able to reach it, and any firewall or provider
+rules must allow the requests. Use HTTPS for an external service.
 
 The default configuration expects LibreTranslate on the same machine at
 `http://localhost:5000`:
@@ -53,22 +60,27 @@ debug-mode: false
 ```
 
 Set `libretranslate.url` to the full `/translate` endpoint reachable from the
-Minecraft server. Translation also uses the corresponding `/detect` endpoint
-at the same host. Set `api_key` if your LibreTranslate instance requires one.
-The configured default language must be present in `supported-languages`.
-Language codes in this list are offered to players; ensure your LibreTranslate
-instance supports them.
+Minecraft server. For example, an external service might use
+`https://translate.example.com/translate`. LinguaRelay also uses the matching
+`/detect` endpoint at the same host, so both endpoints must be available. Set
+`api_key` if your LibreTranslate instance or provider requires one.
+
+The configured default language must be present in
+`supported-languages`. Language codes in this list are offered to players;
+ensure your LibreTranslate instance supports them.
 
 ## Use in game
+
+**Running the `/linguarelay help` command will show this exact message**
 
 - `/language <code>` or `/lang <code>` — set your preferred language, such as
   `/language es`.
 - `/language list` — list configured languages.
 - `/language current` — show your current language.
 - `/language help` — show language command help.
-- `/translation info` — show plugin information.
-- `/translation reload` — reload the plugin configuration (requires
-  `translation.reload`).
+- `/linguarelay info` — show plugin information.
+- `/linguarelay reload` — reload the plugin configuration (requires
+  `linguarelay.reload`).
 
-The `translation.language` permission is granted by default. The
-`translation.reload` permission is operator-only by default.
+The `linguarelay.language` permission is granted by default. The
+`linguarelay.reload` permission is operator-only by default.

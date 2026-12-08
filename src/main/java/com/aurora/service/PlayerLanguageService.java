@@ -1,6 +1,6 @@
 package com.aurora.service;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import com.aurora.database.DatabaseManager;
 import com.aurora.model.PlayerLanguage;
 import com.aurora.util.LanguageRegistry;
@@ -12,11 +12,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerLanguageService
 {
-    private final Translation plugin;
+    private final LinguaRelay plugin;
     private final DatabaseManager databaseManager;
     private final Map<UUID, String> cache = new ConcurrentHashMap<>();
 
-    public PlayerLanguageService(Translation plugin, DatabaseManager databaseManager)
+    public PlayerLanguageService(LinguaRelay plugin, DatabaseManager databaseManager)
     {
         this.plugin = plugin;
         this.databaseManager = databaseManager;
@@ -32,13 +32,14 @@ public class PlayerLanguageService
         );
     }
 
-    public void setLanguage(UUID uuid, String languageCode) {
-        String normalized = LanguageRegistry.normalizeLanguageCode(languageCode);
-        String validated = LanguageRegistry.isSupported(plugin, normalized) ? normalized : LanguageRegistry.getDefaultLanguage(plugin);
+    public void setLanguage(UUID uuid, String languageCode)
+    {
+        final String normalized = LanguageRegistry.normalizeLanguageCode(languageCode);
+        final String validated = LanguageRegistry.isSupported(plugin, normalized) ? normalized : LanguageRegistry.getDefaultLanguage(plugin);
 
         cache.put(uuid, validated);
         databaseManager.setPlayerLanguage(uuid, validated);
-        TLog.debug("[Translation] Set language for {0} -> {1}", uuid, validated);
+        TLog.debug("Set language for {0} -> {1}", uuid, validated);
     }
 
     public void evict(UUID uuid) {

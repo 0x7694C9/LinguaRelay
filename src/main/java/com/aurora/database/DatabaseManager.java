@@ -1,6 +1,6 @@
 package com.aurora.database;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import com.aurora.model.PlayerLanguage;
 import com.aurora.util.TLog;
 
@@ -12,10 +12,10 @@ import java.sql.Connection;
 
 public class DatabaseManager
 {
-    private final Translation plugin;
+    private final LinguaRelay plugin;
     private Connection connection;
 
-    public DatabaseManager(Translation plugin)
+    public DatabaseManager(LinguaRelay plugin)
     {
         this.plugin = plugin;
     }

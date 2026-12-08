@@ -1,6 +1,6 @@
 package com.aurora.util;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.LinkedHashMap;
@@ -24,7 +24,7 @@ public final class LanguageRegistry
 
     private LanguageRegistry() {}
 
-    public static Map<String, String> getSupportedLanguages(Translation plugin) 
+    public static Map<String, String> getSupportedLanguages(LinguaRelay plugin)
     {
         ConfigurationSection section = plugin.getConfig().getConfigurationSection("translation.supported-languages");
         if (section == null)
@@ -49,14 +49,14 @@ public final class LanguageRegistry
         return code.trim().toLowerCase(Locale.ROOT);
     }
 
-    public static String getDefaultLanguage(Translation plugin) 
+    public static String getDefaultLanguage(LinguaRelay plugin)
     {
         String configured = plugin.getConfig().getString("translation.default-language", "en");
         String normalized = normalizeLanguageCode(configured);
         return getSupportedLanguages(plugin).containsKey(normalized) ? normalized : "en";
     }
 
-    public static boolean isSupported(Translation plugin, String code)
+    public static boolean isSupported(LinguaRelay plugin, String code)
     {
         return getSupportedLanguages(plugin).containsKey(normalizeLanguageCode(code));
     }

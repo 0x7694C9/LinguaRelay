@@ -1,6 +1,5 @@
 package com.aurora;
 
-import com.aurora.command.*;
 import com.aurora.database.DatabaseManager;
 import com.aurora.listener.ChatListener;
 import com.aurora.service.LibreTranslateService;
@@ -12,10 +11,10 @@ import me.gamingto12.api.minecraft.listener.ListenerLoader;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
-public class Translation extends JavaPlugin
+public class LinguaRelay extends JavaPlugin
 {
     @Getter
-    private static Translation instance;
+    private static LinguaRelay instance;
     private DatabaseManager databaseManager;
     private LibreTranslateService libreTranslateService;
     private PlayerLanguageService playerLanguageService;
@@ -46,7 +45,7 @@ public class Translation extends JavaPlugin
 
         new ListenerLoader(this).add(new ChatListener()).loadListeners();
 
-        TLog.info("Translation plugin enabled!");
+        TLog.info("LinguaRelay plugin enabled!");
         TLog.info("Created by 0x7694C9");
     }
 
@@ -59,7 +58,6 @@ public class Translation extends JavaPlugin
 
         new ListenerLoader(this).unloadListeners();
 
-        TLog.info("Translation plugin disabled!");
         TLog.info("Goodbye!");
     }
 }

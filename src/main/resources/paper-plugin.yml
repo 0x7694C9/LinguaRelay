@@ -1,8 +1,8 @@
-name: Translation
+name: LinguaRelay
 version: '${version}'
 description: Per-player chat translation via LibreTranslate
 website: https://aurorabot.rweb.site
-main: com.aurora.Translation
+main: com.aurora.LinguaRelay
 api-version: '26.2'
 load: POSTWORLD
 author: "0x7694C9"
@@ -14,9 +14,9 @@ dependencies:
       join-classpath: true
 
 permissions:
-  translation.language:
+  linguarelay.language:
     description: Allows setting your personal language.
-    default: true
-  translation.reload:
+    default: not op
+  linguarelay.reload:
     description: Allows reloading the plugin configuration.
     default: op

@@ -1,6 +1,6 @@
 package com.aurora.listener;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import com.aurora.util.TLog;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import me.gamingto12.api.minecraft.listener.HexalonListener;
@@ -9,7 +9,6 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.ArrayList;
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-public class ChatListener extends HexalonListener<Translation>
+public class ChatListener extends HexalonListener<LinguaRelay>
 {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChat(AsyncChatEvent event)
@@ -46,13 +45,13 @@ public class ChatListener extends HexalonListener<Translation>
 
         // Detect the actual written language first, then fan out translations
         plugin.getLibreTranslateService().detect(rawText).thenAccept(detectedLang -> {
-            TLog.debug("[Translation] Detected language: {0} for: {1}", detectedLang, rawText);
+            TLog.debug("Detected language: {0} for: {1}", detectedLang, rawText);
 
             final Map<String, List<Player>> byLang = new HashMap<>();
             for (Player recipient : recipients)
             {
                 final String targetLang = plugin.getPlayerLanguageService().getLanguage(recipient.getUniqueId());
-                TLog.debug("[Translation] Recipient {0} wants: {1}", recipient.getName(), targetLang);
+                TLog.debug("Recipient {0} wants: {1}", recipient.getName(), targetLang);
                 byLang.computeIfAbsent(targetLang, k -> new ArrayList<>()).add(recipient);
             }
 
@@ -79,7 +78,7 @@ public class ChatListener extends HexalonListener<Translation>
                     future = plugin.getLibreTranslateService()
                             .translate(rawText, detectedLang, targetLang)
                             .thenAccept(translated -> {
-                                TLog.debug("[Translation] Translated: {0} for: {1}", translated, rawText);
+                                TLog.debug("Translated: {0} for: {1}", translated, rawText);
                                 // Replace just the message text inside the already-formatted component
                                 final Component translatedMsg = alreadyFormatted.replaceText(
                                         config -> config.matchLiteral(rawText).replacement(translated)

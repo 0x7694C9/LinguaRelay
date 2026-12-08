@@ -1,6 +1,6 @@
 package com.aurora.command;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import com.aurora.util.LanguageRegistry;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -17,7 +17,7 @@ import java.util.Map;
         description = "Set your translation language, view your current translation setting, or list supported languages.",
         aliases = "lang",
         usage = "/<command> [code|help|list|current]")
-public class LanguageCMD extends HexalonCommand<Translation>
+public class LanguageCMD extends HexalonCommand<LinguaRelay>
 {
     private final Map<String, String> supportedLanguages = LanguageRegistry.getSupportedLanguages(plugin);
 

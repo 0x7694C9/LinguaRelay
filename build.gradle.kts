@@ -40,7 +40,7 @@ tasks {
     }
 
     shadowJar {
-        archiveFileName.set("Translation.jar")
+        archiveFileName.set("LinguaRelay.jar")
         relocate("me.gamingto12.api.minecraft", "com.aurora.libs.hexalon")
     }
 }

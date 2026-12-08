@@ -1,1 +1,1 @@
-rootProject.name = "Translation"
+rootProject.name = "LinguaRelay"

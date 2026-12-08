@@ -1,6 +1,6 @@
 package com.aurora.service;
 
-import com.aurora.Translation;
+import com.aurora.LinguaRelay;
 import com.aurora.util.TLog;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -15,10 +15,10 @@ import java.util.concurrent.CompletableFuture;
 
 public class LibreTranslateService
 {
-    private final Translation plugin;
+    private final LinguaRelay plugin;
     private final HttpClient httpClient;
 
-    public LibreTranslateService(Translation plugin)
+    public LibreTranslateService(LinguaRelay plugin)
     {
         this.plugin = plugin;
         this.httpClient = HttpClient.newBuilder()
