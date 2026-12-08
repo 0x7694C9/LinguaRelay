@@ -24,9 +24,9 @@ public class LanguageCMD extends HexalonCommand<Translation>
     @Override
     public void build(LiteralArgumentBuilder<CommandSourceStack> root)
     {
-        root.executes(executes(ctx ->
+        root.then(argument("code", StringArgumentType.word()).executes(executes(ctx ->
         {
-            final String code = LanguageRegistry.normalizeLanguageCode(StringArgumentType.string().toString());
+            final String code = LanguageRegistry.normalizeLanguageCode(StringArgumentType.getString(ctx, "code"));
             if (!supportedLanguages.containsKey(code))
             {
                 msg(sender(ctx), "<red>Unknown language code: <code>. Use /language list to see all options.",
@@ -39,7 +39,7 @@ public class LanguageCMD extends HexalonCommand<Translation>
             msg(sender(ctx), "<green>Language set to: <language> (<code>)",
                     Placeholder.unparsed("code", code),
                     Placeholder.unparsed("language", supportedLanguages.get(code)));
-        }));
+        })));
         root.then(literal("help").executes(executes(ctx ->
         {
             msg(sender(ctx), "<gold>Language help:<white> /language <code> | /language list | /language current");

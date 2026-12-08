@@ -16,7 +16,7 @@ dependencies {
     implementation("org.projectlombok:lombok:1.18.46")
     compileOnly("com.google.code.gson:gson:2.11.0")
     implementation("org.xerial:sqlite-jdbc:3.47.1.0")
-    compileOnly("me.gamingto12:hexalon-api:1.4.4.1")
+    implementation("me.gamingto12:hexalon-minecraft-api:1.4.5")
 }
 
 java {
@@ -41,5 +41,6 @@ tasks {
 
     shadowJar {
         archiveFileName.set("Translation.jar")
+        relocate("me.gamingto12.api.minecraft", "com.aurora.libs.hexalon")
     }
 }
