@@ -15,7 +15,8 @@ public class TranslationCMD extends HexalonCommand<Translation>
     @Override
     public void build(LiteralArgumentBuilder<CommandSourceStack> root)
     {
-        root.executes(executes(ctx -> showInfo(sender(ctx))));
+        root.then(literal("info")
+                .executes(executes(ctx -> showInfo(sender(ctx)))));
         root.then(literal("reload")
                 .executes(executes(ctx -> reload(sender(ctx)))));
         root.then(literal("help"))
@@ -55,10 +56,13 @@ public class TranslationCMD extends HexalonCommand<Translation>
 
     private void showHelp(final CommandSender sender)
     {
-        msg(sender, "<#025385><b>Translation commands</b>");
-        msg(sender, "<dark_gray>» <#038298>/language <code> - set your preferred language");
-        msg(sender, "<dark_gray>» <#038298>/language list - show supported languages");
-        msg(sender, "<dark_gray>» <#038298>/language current - show your configured language");
-        msg(sender, "<dark_gray>» <#038298>/translation reload - reload the plugin config");
+        msg(sender, """
+                    <#025385><b>Translation commands
+                    <dark_gray>» <#038298>/language <code> - set your preferred language"
+                    <dark_gray>» <#038298>/language list - show a list of supported languages
+                    <dark_gray>» <#038298>/language current - show your configured language
+                    <dark_gray>» <#038298>/translation info - get information about the plugin
+                    <dark_gray>» <#038298>/translation reload - (admin command) reload the plugin config
+                    """);
     }
 }
