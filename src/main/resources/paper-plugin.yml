@@ -6,6 +6,12 @@ main: com.aurora.Translation
 api-version: '26.2'
 load: POSTWORLD
 author: "0x7694C9"
+dependencies:
+  server:
+    Hexalon:
+      load: BEFORE
+      required: false
+      join-classpath: true
 
 permissions:
   translation.language:

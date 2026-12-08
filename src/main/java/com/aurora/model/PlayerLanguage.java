@@ -12,7 +12,8 @@ public class PlayerLanguage
     @Setter
     private String languageCode; // e.g. "en", "fr", "de", "es"
 
-    public PlayerLanguage(UUID uuid, String languageCode) {
+    public PlayerLanguage(UUID uuid, String languageCode)
+    {
         this.uuid = uuid;
         this.languageCode = languageCode;
     }

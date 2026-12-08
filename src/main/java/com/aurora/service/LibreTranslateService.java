@@ -13,12 +13,13 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 
-public class LibreTranslateService {
-
+public class LibreTranslateService
+{
     private final Translation plugin;
     private final HttpClient httpClient;
 
-    public LibreTranslateService(Translation plugin) {
+    public LibreTranslateService(Translation plugin)
+    {
         this.plugin = plugin;
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(5))
@@ -29,18 +30,19 @@ public class LibreTranslateService {
      * Detects the language of the given text.
      * Returns the detected language code (e.g. "ru", "en"), or "en" as a fallback.
      */
-    public CompletableFuture<String> detect(String text) {
-        String baseUrl = plugin.getConfig().getString("libretranslate.url", "http://localhost:5000/translate");
-        String detectUrl = baseUrl.replace("/translate", "/detect");
-        String apiKey = plugin.getConfig().getString("libretranslate.api_key", "");
+    public CompletableFuture<String> detect(String text)
+    {
+        final String baseUrl = plugin.getConfig().getString("libretranslate.url", "http://localhost:5000/translate");
+        final String detectUrl = baseUrl.replace("/translate", "/detect");
+        final String apiKey = plugin.getConfig().getString("libretranslate.api_key", "");
 
-        JsonObject body = new JsonObject();
+        final JsonObject body = new JsonObject();
         body.addProperty("q", text);
         if (!apiKey.isEmpty()) {
             body.addProperty("api_key", apiKey);
         }
 
-        HttpRequest request = HttpRequest.newBuilder()
+        final HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(detectUrl))
                 .timeout(Duration.ofSeconds(10))
                 .header("Content-Type", "application/json")
@@ -48,22 +50,28 @@ public class LibreTranslateService {
                 .build();
 
         return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(response -> {
-                    if (response.statusCode() != 200) {
+                .thenApply(response ->
+                {
+                    if (response.statusCode() != 200)
+                    {
                         TLog.warning("LibreTranslate /detect returned HTTP " + response.statusCode());
                         return "en";
                     }
-                    try {
-                        JsonArray arr = JsonParser.parseString(response.body()).getAsJsonArray();
+                    try
+                    {
+                        final JsonArray arr = JsonParser.parseString(response.body()).getAsJsonArray();
                         if (arr.isEmpty()) return "en";
                         // Results are sorted by confidence descending; take the top one
                         return arr.get(0).getAsJsonObject().get("language").getAsString();
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         TLog.warning("Failed to parse /detect response", e);
                         return "en";
                     }
                 })
-                .exceptionally(ex -> {
+                .exceptionally(ex ->
+                {
                     TLog.warning("LibreTranslate /detect request failed", ex);
                     return "en";
                 });
@@ -73,23 +81,22 @@ public class LibreTranslateService {
      * Translates text from sourceLang to targetLang.
      * Returns the original text if translation fails or langs are equal.
      */
-    public CompletableFuture<String> translate(String text, String sourceLang, String targetLang) {
-        if (sourceLang.equalsIgnoreCase(targetLang)) {
+    public CompletableFuture<String> translate(String text, String sourceLang, String targetLang)
+    {
+        if (sourceLang.equalsIgnoreCase(targetLang))
             return CompletableFuture.completedFuture(text);
-        }
 
-        String url = plugin.getConfig().getString("libretranslate.url", "http://localhost:5000/translate");
-        String apiKey = plugin.getConfig().getString("libretranslate.api_key", "");
+        final String url = plugin.getConfig().getString("libretranslate.url", "http://localhost:5000/translate");
+        final String apiKey = plugin.getConfig().getString("libretranslate.api_key", "");
 
-        JsonObject body = new JsonObject();
+        final JsonObject body = new JsonObject();
         body.addProperty("q", text);
         body.addProperty("source", sourceLang);
         body.addProperty("target", targetLang);
-        if (!apiKey.isEmpty()) {
+        if (!apiKey.isEmpty())
             body.addProperty("api_key", apiKey);
-        }
 
-        HttpRequest request = HttpRequest.newBuilder()
+        final HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(10))
                 .header("Content-Type", "application/json")
@@ -97,20 +104,26 @@ public class LibreTranslateService {
                 .build();
 
         return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(response -> {
-                    if (response.statusCode() != 200) {
+                .thenApply(response ->
+                {
+                    if (response.statusCode() != 200)
+                    {
                         TLog.warning("LibreTranslate returned HTTP " + response.statusCode());
                         return text;
                     }
-                    try {
-                        JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
+                    try
+                    {
+                        final JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
                         return json.get("translatedText").getAsString();
-                    } catch (Exception e) {
+                    }
+                    catch (Exception e)
+                    {
                         TLog.warning("Failed to parse /translate response", e);
                         return text;
                     }
                 })
-                .exceptionally(ex -> {
+                .exceptionally(ex ->
+                {
                     TLog.warning("LibreTranslate request failed", ex);
                     return text;
                 });

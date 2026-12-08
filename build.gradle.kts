@@ -7,14 +7,16 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://jitpack.io")
+    maven("https://gamingto12.me/maven")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     annotationProcessor("org.projectlombok:lombok:1.18.46")
     implementation("org.projectlombok:lombok:1.18.46")
     compileOnly("com.google.code.gson:gson:2.11.0")
     implementation("org.xerial:sqlite-jdbc:3.47.1.0")
+    compileOnly("me.gamingto12:hexalon-api:1.4.4.1")
 }
 
 java {
@@ -22,6 +24,14 @@ java {
 }
 
 tasks {
+    jar {
+        enabled = false
+    }
+
+    assemble {
+        dependsOn(shadowJar)
+    }
+
     processResources {
         val props = mapOf("version" to version)
         filesMatching("paper-plugin.yml") {
@@ -30,6 +40,6 @@ tasks {
     }
 
     shadowJar {
-        relocate("org.sqlite", "com.aurora.libs.sqlite")
+        archiveFileName.set("Translation.jar")
     }
 }

@@ -10,18 +10,20 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class PlayerLanguageService {
-
+public class PlayerLanguageService
+{
     private final Translation plugin;
     private final DatabaseManager databaseManager;
     private final Map<UUID, String> cache = new ConcurrentHashMap<>();
 
-    public PlayerLanguageService(Translation plugin, DatabaseManager databaseManager) {
+    public PlayerLanguageService(Translation plugin, DatabaseManager databaseManager)
+    {
         this.plugin = plugin;
         this.databaseManager = databaseManager;
     }
 
-    public String getLanguage(UUID uuid) {
+    public String getLanguage(UUID uuid)
+    {
         return cache.computeIfAbsent(uuid, id ->
                 databaseManager.getPlayerLanguage(id)
                         .map(PlayerLanguage::getLanguageCode)
