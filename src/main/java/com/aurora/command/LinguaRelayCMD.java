@@ -58,7 +58,7 @@ public class LinguaRelayCMD extends HexalonCommand<LinguaRelay>
     {
         msg(sender, """
                     <#025385>LinguaRelay commands
-                    <dark_gray>» <#038298>/language <code> - set your preferred language"
+                    <dark_gray>» <#038298>/language <code> - set your preferred language
                     <dark_gray>» <#038298>/language list - show a list of supported languages
                     <dark_gray>» <#038298>/language current - show your configured language
                     <dark_gray>» <#038298>/linguarelay info - get information about the plugin
