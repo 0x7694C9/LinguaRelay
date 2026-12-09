@@ -42,5 +42,20 @@ tasks {
     shadowJar {
         archiveFileName.set("LinguaRelay.jar")
         relocate("me.gamingto12.api.minecraft", "com.aurora.libs.hexalon")
+        exclude(
+            "org/sqlite/native/FreeBSD/**",
+            "org/sqlite/native/Linux-Android/**",
+            "org/sqlite/native/Linux-Musl/**",
+            "org/sqlite/native/Mac/**",
+            "org/sqlite/native/Windows/aarch64/**",
+            "org/sqlite/native/Windows/armv7/**",
+            "org/sqlite/native/Windows/x86/**",
+            "org/sqlite/native/Linux/arm/**",
+            "org/sqlite/native/Linux/armv6/**",
+            "org/sqlite/native/Linux/armv7/**",
+            "org/sqlite/native/Linux/ppc64/**",
+            "org/sqlite/native/Linux/riscv64/**",
+            "org/sqlite/native/Linux/x86/**"
+        )
     }
 }
