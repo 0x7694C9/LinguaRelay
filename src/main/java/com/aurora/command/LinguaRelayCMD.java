@@ -15,24 +15,10 @@ public class LinguaRelayCMD extends HexalonCommand<LinguaRelay>
     @Override
     public void build(LiteralArgumentBuilder<CommandSourceStack> root)
     {
-        root.then(literal("info")
-                .executes(executes(ctx -> showInfo(sender(ctx)))));
         root.then(literal("reload")
                 .executes(executes(ctx -> reload(sender(ctx)))));
         root.then(literal("help"))
                 .executes(executes(ctx -> showHelp(sender(ctx))));
-    }
-
-    private void showInfo(final CommandSender sender)
-    {
-        msg(sender,
-                """
-                <#025385>LinguaRelay <dark_gray>• <#038298>Per-player translation
-                <gray>Author <white>0x7694C9
-                <gray>Version <white><version>
-                <gray>Built using the LibreTranslate API
-                """,
-                Placeholder.unparsed("version", plugin.getPluginMeta().getVersion()));
     }
 
     private void reload(final CommandSender sender)
@@ -61,7 +47,6 @@ public class LinguaRelayCMD extends HexalonCommand<LinguaRelay>
                     <dark_gray>» <#038298>/language <code> - set your preferred language
                     <dark_gray>» <#038298>/language list - show a list of supported languages
                     <dark_gray>» <#038298>/language current - show your configured language
-                    <dark_gray>» <#038298>/linguarelay info - get information about the plugin
                     <dark_gray>» <#038298>/linguarelay reload - (admin command) reload the plugin config
                     """);
     }
